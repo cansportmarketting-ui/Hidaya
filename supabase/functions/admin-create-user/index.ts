@@ -16,14 +16,14 @@ serve(async (req) => {
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
-    // Verify caller is admin
-    const authHeader = req.headers.get("Authorization")!;
+    // Only the super admin can create accounts
+    const authHeader = req.headers.get("Authorization") ?? "";
     const token = authHeader.replace("Bearer ", "");
     const { data: { user: caller } } = await supabaseAdmin.auth.getUser(token);
     if (!caller) throw new Error("Unauthorized");
 
-    const { data: isAdmin } = await supabaseAdmin.rpc("is_admin", { _user_id: caller.id });
-    if (!isAdmin) throw new Error("Only admins can create users");
+    const { data: isSuperAdmin } = await supabaseAdmin.rpc("has_role", { _user_id: caller.id, _role: "super_admin" });
+    if (!isSuperAdmin) throw new Error("Only the super admin can create users");
 
     const { username, password, fullName, role } = await req.json();
     if (!username || !password || !fullName || !role) {

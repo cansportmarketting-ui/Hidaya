@@ -10,6 +10,7 @@ interface AuthContextType {
   userRoles: string[];
   signOut: () => Promise<void>;
   isAdmin: boolean;
+  isSuperAdmin: boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -19,6 +20,7 @@ const AuthContext = createContext<AuthContextType>({
   userRoles: [],
   signOut: async () => {},
   isAdmin: false,
+  isSuperAdmin: false,
 });
 
 export const useAuth = () => useContext(AuthContext);
@@ -68,10 +70,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUserRoles([]);
   };
 
-  const isAdmin = userRoles.includes('super_admin') || userRoles.includes('admin');
+  const isSuperAdmin = userRoles.includes('super_admin');
+  const isAdmin = isSuperAdmin || userRoles.includes('admin');
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, userRoles, signOut, isAdmin }}>
+    <AuthContext.Provider value={{ user, session, loading, userRoles, signOut, isAdmin, isSuperAdmin }}>
       {children}
     </AuthContext.Provider>
   );

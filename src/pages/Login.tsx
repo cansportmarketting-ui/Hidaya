@@ -20,8 +20,6 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [fullName, setFullName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
@@ -37,23 +35,15 @@ export default function Login() {
     const email = toEmail(username);
 
     try {
-      if (isSignUp) {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: fullName || username },
-          },
-        });
-        if (error) throw error;
-        toast({ title: 'Account created', description: 'You can now sign in.' });
-        setIsSignUp(false);
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
     } catch (err: any) {
-      toast({ title: 'Error', description: err.message, variant: 'destructive' });
+      const invalid = /invalid login credentials/i.test(err?.message ?? '');
+      toast({
+        title: invalid ? 'Wrong username or password' : 'Error',
+        description: invalid ? 'Check your details or ask the administrator to reset your password.' : err.message,
+        variant: 'destructive',
+      });
     } finally {
       setSubmitting(false);
     }
@@ -72,12 +62,6 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="bg-card rounded-xl shadow-card p-6 space-y-4">
-            {isSignUp && (
-              <div>
-                <Label htmlFor="fullName">Full Name</Label>
-                <Input id="fullName" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Your full name" className="mt-1.5" required />
-              </div>
-            )}
             <div>
               <Label htmlFor="username">Username</Label>
               <Input id="username" value={username} onChange={e => setUsername(e.target.value)} placeholder="admin" className="mt-1.5" required />
@@ -100,16 +84,13 @@ export default function Login() {
               </div>
             </div>
             <Button type="submit" disabled={submitting} className="w-full gradient-primary text-primary-foreground font-semibold">
-              {submitting ? 'Please wait...' : isSignUp ? 'Create Account' : 'Sign In'}
+              {submitting ? 'Please wait...' : 'Sign In'}
             </Button>
           </div>
         </form>
 
         <p className="text-center text-xs text-muted-foreground">
-          {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button onClick={() => setIsSignUp(!isSignUp)} className="text-primary font-medium hover:underline">
-            {isSignUp ? 'Sign In' : 'Sign Up'}
-          </button>
+          Accounts are created by the administrator. Contact them for your username and password.
         </p>
       </div>
     </div>

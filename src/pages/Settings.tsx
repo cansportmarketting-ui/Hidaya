@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Shield, UserPlus, X, Users, Pencil } from 'lucide-react';
+import { Shield, UserPlus, X, Users, Pencil, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -19,6 +19,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useUsersWithRoles, useAssignRole, useRemoveRole, useCreateUser, useUpdateUser, type UserWithRoles } from '@/hooks/useUserManagement';
 import { useAuth } from '@/contexts/AuthContext';
+import { toast } from '@/hooks/use-toast';
 import { Constants } from '@/integrations/supabase/types';
 
 const ALL_ROLES = Constants.public.Enums.app_role;
@@ -76,7 +77,80 @@ export default function Settings() {
   );
 }
 
+type SharedCredentials = { fullName: string; username: string | null; password: string };
+
+function CredentialsDialog({ creds, onClose }: { creds: SharedCredentials | null; onClose: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const loginUrl = `${window.location.origin}/login`;
+  const text = creds
+    ? [
+        'Hidayah Academy login',
+        `Link: ${loginUrl}`,
+        creds.username ? `Username: ${creds.username}` : null,
+        `Password: ${creds.password}`,
+      ].filter(Boolean).join('\n')
+    : '';
+
+  const copy = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      // Clipboard API blocked (e.g. no permission): fall back to a hidden textarea.
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      document.body.removeChild(ta);
+    }
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      toast({ title: 'Could not copy', description: 'Select the details and copy them manually.', variant: 'destructive' });
+    }
+  };
+
+  return (
+    <Dialog open={!!creds} onOpenChange={(o) => { if (!o) { setCopied(false); onClose(); } }}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>Share these login details</DialogTitle>
+        </DialogHeader>
+        {creds && (
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Send these to <span className="font-medium text-foreground">{creds.fullName}</span>. The password will not be shown again after you close this.
+            </p>
+            <div className="rounded-lg border bg-muted/40 p-3 space-y-1.5 text-sm">
+              <div className="flex gap-2"><span className="w-20 shrink-0 text-muted-foreground">Link</span><span className="break-all">{loginUrl}</span></div>
+              {creds.username && (
+                <div className="flex gap-2"><span className="w-20 shrink-0 text-muted-foreground">Username</span><span className="font-mono break-all">{creds.username}</span></div>
+              )}
+              <div className="flex gap-2"><span className="w-20 shrink-0 text-muted-foreground">Password</span><span className="font-mono break-all">{creds.password}</span></div>
+            </div>
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <Button variant="outline" onClick={() => { setCopied(false); onClose(); }}>Done</Button>
+              <Button className="gradient-primary text-primary-foreground gap-2" onClick={copy}>
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? 'Copied' : 'Copy details'}
+              </Button>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function UsersRolesTab() {
+  const { isSuperAdmin } = useAuth();
+  const [shared, setShared] = useState<SharedCredentials | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [assignOpen, setAssignOpen] = useState<string | null>(null);
   const [assignRole, setAssignRole] = useState('');
@@ -100,7 +174,11 @@ function UsersRolesTab() {
 
   const handleCreate = (values: z.infer<typeof createUserSchema>) => {
     createMutation.mutate(values as { username: string; password: string; fullName: string; role: string }, {
-      onSuccess: () => { setCreateOpen(false); form.reset(); },
+      onSuccess: () => {
+        setCreateOpen(false);
+        form.reset();
+        setShared({ fullName: values.fullName, username: values.username.toLowerCase(), password: values.password });
+      },
     });
   };
 
@@ -113,7 +191,17 @@ function UsersRolesTab() {
     if (values.username) payload.username = values.username;
     if (values.password) payload.password = values.password;
     updateMutation.mutate(payload, {
-      onSuccess: () => { setEditUser(null); editForm.reset(); },
+      onSuccess: () => {
+        setEditUser(null);
+        editForm.reset();
+        if (values.password) {
+          setShared({
+            fullName: values.fullName,
+            username: values.username ? values.username.toLowerCase() : null,
+            password: values.password,
+          });
+        }
+      },
     });
   };
 
@@ -131,11 +219,17 @@ function UsersRolesTab() {
 
   return (
     <div className="space-y-4 mt-4">
-      <div className="flex justify-end">
-        <Button className="gradient-primary text-primary-foreground gap-2" onClick={() => setCreateOpen(true)}>
-          <UserPlus className="w-4 h-4" /> Create User
-        </Button>
-      </div>
+      {isSuperAdmin ? (
+        <div className="flex justify-end">
+          <Button className="gradient-primary text-primary-foreground gap-2" onClick={() => setCreateOpen(true)}>
+            <UserPlus className="w-4 h-4" /> Create User
+          </Button>
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          Only the super admin can create accounts or reset passwords.
+        </p>
+      )}
 
       <div className="grid gap-3">
         {isLoading && Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-20 rounded-xl" />)}
@@ -153,9 +247,11 @@ function UsersRolesTab() {
                 </div>
               </div>
               <div className="flex flex-col gap-1.5">
-                <Button variant="outline" size="sm" className="text-xs gap-1" onClick={() => openEdit(u)}>
-                  <Pencil className="w-3 h-3" /> Edit
-                </Button>
+                {isSuperAdmin && (
+                  <Button variant="outline" size="sm" className="text-xs gap-1" onClick={() => openEdit(u)}>
+                    <Pencil className="w-3 h-3" /> Edit
+                  </Button>
+                )}
                 <Button variant="outline" size="sm" className="text-xs gap-1" onClick={() => setAssignOpen(u.id)}>
                   <Shield className="w-3 h-3" /> Add Role
                 </Button>
@@ -306,6 +402,8 @@ function UsersRolesTab() {
           </Form>
         </DialogContent>
       </Dialog>
+
+      <CredentialsDialog creds={shared} onClose={() => setShared(null)} />
     </div>
   );
 }
