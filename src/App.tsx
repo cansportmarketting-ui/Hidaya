@@ -19,6 +19,7 @@ import Login from "@/pages/Login";
 import BookReading from "@/pages/BookReading";
 import AcademicAssessments from "@/pages/AcademicAssessments";
 import Settings from "@/pages/Settings";
+import Profile from "@/pages/Profile";
 import HifzTracking from "@/pages/HifzTracking";
 import SeeratProgress from "@/pages/SeeratProgress";
 import NazraTracking from "@/pages/NazraTracking";
@@ -86,6 +87,7 @@ const App = () => (
             <Route path="/feedback" element={<LayoutWrapper><FeedbackPage /></LayoutWrapper>} />
             <Route path="/announcements" element={<LayoutWrapper><PlaceholderPage title="Announcements" /></LayoutWrapper>} />
             <Route path="/settings" element={<LayoutWrapper><Settings /></LayoutWrapper>} />
+            <Route path="/profile" element={<LayoutWrapper><Profile /></LayoutWrapper>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

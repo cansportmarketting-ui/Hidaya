@@ -5,10 +5,16 @@ import { supabase } from '@/integrations/supabase/client';
 import {
   LayoutDashboard, Users, GraduationCap, CalendarCheck, FileText,
   ClipboardList, BookOpen, BookMarked, Star, Megaphone, Settings,
-  Menu, X, ChevronDown, LogOut, Search, ShieldCheck, Landmark, Droplets, FolderKanban, MessageSquare
+  Menu, X, ChevronDown, LogOut, Search, ShieldCheck, Landmark, Droplets, FolderKanban, MessageSquare,
+  UserRound, KeyRound
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
+  DropdownMenuSeparator, DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { PROFILE_UPDATED_EVENT } from '@/lib/profileEvents';
 
 interface NavItem {
   label: string;
@@ -83,6 +89,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         else if (!metaName) setDisplayName(user.email?.split('@')[0] ?? '');
       });
   }, [user]);
+
+  // Keep the header name in sync when the user edits their profile.
+  useEffect(() => {
+    const onUpdate = (e: Event) => {
+      const name = (e as CustomEvent<{ full_name?: string }>).detail?.full_name;
+      if (name) setDisplayName(name);
+    };
+    window.addEventListener(PROFILE_UPDATED_EVENT, onUpdate);
+    return () => window.removeEventListener(PROFILE_UPDATED_EVENT, onUpdate);
+  }, []);
+
+  const email = user?.email ?? '';
+  const username = email.endsWith('@hidayah.local') ? email.split('@')[0] : email;
+  const initials = (displayName || username || 'U').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
 
   const handleSignOut = async () => {
     await signOut();
@@ -206,16 +226,41 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               />
             </div>
           </div>
-          <div className="flex items-center gap-2 ml-auto">
-            {displayName && (
-              <span className="hidden sm:inline text-sm font-medium text-foreground truncate max-w-[160px]">
-                {displayName}
-              </span>
-            )}
-            <div className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-xs font-bold text-primary-foreground">
-              {(displayName || user?.email || 'U').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()}
-            </div>
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                className="flex items-center gap-2 ml-auto rounded-full sm:rounded-lg sm:pl-2 sm:pr-1 py-1 hover:bg-muted/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Account menu"
+              >
+                {displayName && (
+                  <span className="hidden sm:inline text-sm font-medium text-foreground truncate max-w-[160px]">
+                    {displayName}
+                  </span>
+                )}
+                <span className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-xs font-bold text-primary-foreground shrink-0">
+                  {initials}
+                </span>
+                <ChevronDown className="hidden sm:block w-4 h-4 text-muted-foreground" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-60">
+              <DropdownMenuLabel className="font-normal">
+                <p className="text-sm font-semibold truncate">{displayName || username}</p>
+                <p className="text-xs text-muted-foreground truncate">@{username}</p>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => navigate('/profile')} className="gap-2 cursor-pointer">
+                <UserRound className="w-4 h-4" /> My Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => navigate('/profile#password')} className="gap-2 cursor-pointer">
+                <KeyRound className="w-4 h-4" /> Change Password
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={handleSignOut} className="gap-2 cursor-pointer text-destructive focus:text-destructive">
+                <LogOut className="w-4 h-4" /> Sign Out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </header>
 
         {/* Content */}
