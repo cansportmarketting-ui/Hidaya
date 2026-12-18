@@ -6,7 +6,7 @@ import {
   LayoutDashboard, Users, GraduationCap, CalendarCheck, FileText,
   ClipboardList, BookOpen, BookMarked, Star, Megaphone, Settings,
   Menu, X, ChevronDown, LogOut, Search, ShieldCheck, Landmark, Droplets, FolderKanban, MessageSquare,
-  UserRound, KeyRound
+  UserRound
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -251,9 +251,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => navigate('/profile')} className="gap-2 cursor-pointer">
                 <UserRound className="w-4 h-4" /> My Profile
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => navigate('/profile#password')} className="gap-2 cursor-pointer">
-                <KeyRound className="w-4 h-4" /> Change Password
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={handleSignOut} className="gap-2 cursor-pointer text-destructive focus:text-destructive">

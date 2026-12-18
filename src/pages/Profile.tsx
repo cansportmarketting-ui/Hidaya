@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { Eye, EyeOff, KeyRound, Loader2, Save, UserRound } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -75,17 +74,6 @@ export default function Profile() {
         setLoadingProfile(false);
       });
   }, [user]);
-
-  // "Change password" in the header menu links to /profile#password.
-  const location = useLocation();
-  useEffect(() => {
-    if (location.hash !== '#password') return;
-    const t = setTimeout(() => {
-      document.getElementById('password')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('current_password')?.focus({ preventScroll: true });
-    }, 50);
-    return () => clearTimeout(t);
-  }, [location.hash, location.key]);
 
   const initials =(fullName || username || 'U').split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase();
 
@@ -196,7 +184,7 @@ export default function Profile() {
         </form>
 
         {/* Password */}
-        <form id="password" onSubmit={changePassword} className="bg-card rounded-xl shadow-card p-4 sm:p-5 space-y-4 scroll-mt-20">
+        <form onSubmit={changePassword} className="bg-card rounded-xl shadow-card p-4 sm:p-5 space-y-4">
           <div>
             <h2 className="font-semibold">Change password</h2>
             <p className="text-xs text-muted-foreground">At least {MIN_PASSWORD} characters.</p>
