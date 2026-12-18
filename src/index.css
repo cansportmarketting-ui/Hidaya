@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Amiri:wght@400;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 160 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 12%;
+
+    --primary: 158 55% 28%;
+    --primary-foreground: 40 20% 97%;
+
+    --secondary: 40 50% 95%;
+    --secondary-foreground: 160 30% 12%;
+
+    --muted: 40 15% 93%;
+    --muted-foreground: 160 10% 45%;
+
+    --accent: 38 90% 50%;
+    --accent-foreground: 160 30% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 158 55% 28%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 158 40% 18%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 38 90% 55%;
+    --sidebar-primary-foreground: 160 30% 12%;
+    --sidebar-accent: 158 35% 24%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 158 30% 25%;
+    --sidebar-ring: 38 90% 55%;
+
+    /* Custom tokens */
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 50%;
+    --warning-foreground: 160 30% 12%;
+    --info: 205 75% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(158, 55%, 28%), hsl(158, 45%, 38%));
+    --gradient-accent: linear-gradient(135deg, hsl(38, 90%, 50%), hsl(28, 85%, 55%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(158, 45%, 16%), hsl(158, 40%, 22%));
+    
+    --shadow-sm: 0 1px 3px 0 hsl(160 30% 12% / 0.04);
+    --shadow-md: 0 4px 12px -2px hsl(160 30% 12% / 0.08);
+    --shadow-lg: 0 10px 30px -8px hsl(160 30% 12% / 0.12);
+    --shadow-card: 0 1px 3px hsl(160 30% 12% / 0.04), 0 1px 2px hsl(160 30% 12% / 0.06);
+
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-arabic: 'Amiri', serif;
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 40 20% 92%;
+    --card: 160 18% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 160 18% 12%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 158 50% 45%;
+    --primary-foreground: 160 30% 8%;
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 160 12% 16%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 38 85% 55%;
+    --accent-foreground: 160 30% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 12% 20%;
+    --input: 160 12% 20%;
+    --ring: 158 50% 45%;
+    --sidebar-background: 160 20% 6%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 38 85% 55%;
+    --sidebar-primary-foreground: 160 30% 8%;
+    --sidebar-accent: 160 15% 14%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 160 12% 15%;
+    --sidebar-ring: 38 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-md);
+  }
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  .gradient-sidebar {
+    background: var(--gradient-sidebar);
+  }
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+}

@@ -1,0 +1,3 @@
+CREATE POLICY "Teachers can upload student files" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'student-files' AND has_role(auth.uid(), 'teacher'));
+CREATE POLICY "Teachers can update own student files" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'student-files' AND has_role(auth.uid(), 'teacher') AND owner = auth.uid());
+CREATE POLICY "Teachers can delete own student files" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'student-files' AND has_role(auth.uid(), 'teacher') AND owner = auth.uid());
