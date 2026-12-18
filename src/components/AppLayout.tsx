@@ -144,7 +144,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">
+        <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-2 space-y-0.5">
           {navItems.map((item) => (
             <div key={item.path}>
               {item.children ? (
