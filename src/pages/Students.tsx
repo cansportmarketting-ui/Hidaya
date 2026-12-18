@@ -95,7 +95,7 @@ export default function Students() {
         ))}
 
         {!isLoading && filtered.map((s) => (
-          <div key={s.id} className="bg-card rounded-xl shadow-card p-4 flex items-start gap-4 hover:shadow-elevated transition-shadow">
+          <div key={s.id} className="bg-card rounded-xl shadow-card p-3 sm:p-4 flex items-start gap-3 sm:gap-4 hover:shadow-elevated transition-shadow">
             <div className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-sm font-bold text-primary-foreground flex-shrink-0 overflow-hidden">
               {(s as any).photo_url ? (
                 <img src={(s as any).photo_url} alt={s.full_name} className="w-full h-full object-cover" />
@@ -105,15 +105,15 @@ export default function Students() {
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="font-semibold text-sm">{s.full_name}</p>
-                  <p className="text-xs text-muted-foreground">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-sm break-words">{s.full_name}</p>
+                  <p className="text-xs text-muted-foreground break-words">
                     s/o {s.father_name}
                     {(s as any).mother_name ? ` · m/o ${(s as any).mother_name}` : ''}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 flex-shrink-0">
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                <div className="flex items-center gap-0.5 sm:gap-1.5 flex-shrink-0">
+                  <span className={`hidden sm:inline text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                     s.status === 'active' ? 'bg-success/10 text-success' :
                     s.status === 'inactive' ? 'bg-warning/10 text-warning' :
                     'bg-muted text-muted-foreground'
@@ -132,6 +132,13 @@ export default function Students() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-1.5 mt-2">
+                <span className={`sm:hidden text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                  s.status === 'active' ? 'bg-success/10 text-success' :
+                  s.status === 'inactive' ? 'bg-warning/10 text-warning' :
+                  'bg-muted text-muted-foreground'
+                }`}>
+                  {s.status}
+                </span>
                 <Badge variant="secondary" className="text-[10px] px-1.5 py-0">{s.student_code}</Badge>
                 <Badge variant="secondary" className="text-[10px] px-1.5 py-0">{s.class_level} - {s.section}</Badge>
                 {s.programs.map(p => (

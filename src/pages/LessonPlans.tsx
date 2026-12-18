@@ -217,19 +217,21 @@ export default function LessonPlans() {
 
       <div className="bg-card rounded-xl shadow-card p-4 space-y-3">
         <div className="flex items-center gap-2 flex-wrap">
-          <Button variant="outline" size="icon" className="h-9 w-9" onClick={() => shiftWeek(-1)}>
-            <ChevronLeft className="w-4 h-4" />
-          </Button>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 text-sm font-medium">
-            <CalendarDays className="w-4 h-4 text-primary" />
-            {fmtPretty(weekDate)} – {fmtPretty(weekEnd)}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Button variant="outline" size="icon" className="h-9 w-9 shrink-0" onClick={() => shiftWeek(-1)} aria-label="Previous week">
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <div className="flex min-w-0 flex-1 items-center justify-center gap-2 px-2 sm:px-3 py-1.5 rounded-lg bg-muted/50 text-xs sm:text-sm font-medium text-center">
+              <CalendarDays className="hidden sm:block w-4 h-4 text-primary shrink-0" />
+              {fmtPretty(weekDate)} – {fmtPretty(weekEnd)}
+            </div>
+            <Button variant="outline" size="icon" className="h-9 w-9 shrink-0" onClick={() => shiftWeek(1)} aria-label="Next week">
+              <ChevronRight className="w-4 h-4" />
+            </Button>
           </div>
-          <Button variant="outline" size="icon" className="h-9 w-9" onClick={() => shiftWeek(1)}>
-            <ChevronRight className="w-4 h-4" />
-          </Button>
           <Input
             type="date"
-            className="w-[160px]"
+            className="h-9 flex-1 min-w-0 sm:flex-none sm:w-[160px]"
             value={fmtISO(weekDate)}
             onChange={(e) => e.target.value && setWeekDate(getMonday(new Date(e.target.value)))}
           />
@@ -238,23 +240,23 @@ export default function LessonPlans() {
           </Button>
         </div>
 
-        <div className="flex gap-2 flex-wrap">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <Select value={classFilter} onValueChange={setClassFilter}>
-            <SelectTrigger className="w-[150px] h-9"><SelectValue placeholder="Class" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[150px] h-9"><SelectValue placeholder="Class" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Classes</SelectItem>
               {classLevels.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-            <SelectTrigger className="w-[160px] h-9"><SelectValue placeholder="Subject" /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-[160px] h-9"><SelectValue placeholder="Subject" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Subjects</SelectItem>
               {allSubjects.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
             </SelectContent>
           </Select>
           <Select value={teacherFilter} onValueChange={setTeacherFilter}>
-            <SelectTrigger className="w-[170px] h-9"><SelectValue placeholder="Teacher" /></SelectTrigger>
+            <SelectTrigger className="col-span-2 w-full sm:w-[170px] h-9"><SelectValue placeholder="Teacher" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Teachers</SelectItem>
               {teachers.filter(t => t.status === 'active').map(t => (

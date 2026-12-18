@@ -164,7 +164,7 @@ export default function ROPlantManagement() {
                   <TableRow><TableCell colSpan={7} className="text-center py-8 text-muted-foreground">No sales recorded yet</TableCell></TableRow>
                 ) : sales.map(s => (
                   <TableRow key={s.id}>
-                    <TableCell>{format(new Date(s.date), 'dd MMM yyyy')}</TableCell>
+                    <TableCell className="whitespace-nowrap">{format(new Date(s.date), 'dd MMM yyyy')}</TableCell>
                     <TableCell className="font-medium">{s.customer_name}</TableCell>
                     <TableCell>{Number(s.gallons_sold)}</TableCell>
                     <TableCell>₨{Number(s.rate_per_gallon)}</TableCell>
@@ -244,7 +244,7 @@ export default function ROPlantManagement() {
                   <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">No expenses recorded yet</TableCell></TableRow>
                 ) : filteredExpenses.map(e => (
                   <TableRow key={e.id}>
-                    <TableCell>{format(new Date(e.date), 'dd MMM yyyy')}</TableCell>
+                    <TableCell className="whitespace-nowrap">{format(new Date(e.date), 'dd MMM yyyy')}</TableCell>
                     <TableCell><Badge variant="outline">{e.category}</Badge></TableCell>
                     <TableCell>{e.description}</TableCell>
                     <TableCell className="font-semibold">₨{Number(e.amount).toLocaleString()}</TableCell>
@@ -441,7 +441,7 @@ function MonthlyReportsTab({ sales, expenses }: { sales: any[]; expenses: any[] 
                 <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground py-6">No sales this month</TableCell></TableRow>
               ) : monthSales.map(s => (
                 <TableRow key={s.id}>
-                  <TableCell>{format(parseISO(s.date), 'dd MMM')}</TableCell>
+                  <TableCell className="whitespace-nowrap">{format(parseISO(s.date), 'dd MMM')}</TableCell>
                   <TableCell>{s.customer_name}</TableCell>
                   <TableCell className="text-right">{Number(s.gallons_sold)}</TableCell>
                   <TableCell className="text-right">₨{Number(s.rate_per_gallon)}</TableCell>
@@ -473,7 +473,7 @@ function MonthlyReportsTab({ sales, expenses }: { sales: any[]; expenses: any[] 
                 <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground py-6">No expenses this month</TableCell></TableRow>
               ) : monthExpenses.map(e => (
                 <TableRow key={e.id}>
-                  <TableCell>{format(parseISO(e.date), 'dd MMM')}</TableCell>
+                  <TableCell className="whitespace-nowrap">{format(parseISO(e.date), 'dd MMM')}</TableCell>
                   <TableCell><Badge variant="outline">{e.category}</Badge></TableCell>
                   <TableCell>{e.description}</TableCell>
                   <TableCell>{e.vendor || '—'}</TableCell>

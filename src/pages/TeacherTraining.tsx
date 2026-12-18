@@ -48,7 +48,7 @@ export default function TeacherTraining() {
       </div>
 
       <Tabs defaultValue="sessions">
-        <TabsList className="flex-wrap">
+        <TabsList>
           <TabsTrigger value="sessions">Sessions Log</TabsTrigger>
           <TabsTrigger value="library">Topics & Video Library</TabsTrigger>
           <TabsTrigger value="assignments">Assignments</TabsTrigger>
@@ -108,9 +108,9 @@ function SessionsTab() {
           <Card key={s.id}>
             <CardContent className="py-4 space-y-2">
               <div className="flex items-start justify-between gap-3 flex-wrap">
-                <div>
-                  <div className="font-semibold flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-primary" /> {s.topic}
+                <div className="min-w-0">
+                  <div className="font-semibold flex items-start gap-2 break-words">
+                    <Calendar className="w-4 h-4 text-primary shrink-0 mt-0.5" /> <span className="min-w-0">{s.topic}</span>
                   </div>
                   <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1">
                     <span>{format(new Date(s.date), 'dd MMM yyyy')}</span>
@@ -119,7 +119,7 @@ function SessionsTab() {
                     {s.location && <span>{s.location}</span>}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1 sm:gap-2">
                   <Badge variant={s.session_type === 'online' ? 'secondary' : 'default'}>
                     {s.session_type === 'online' ? 'Online' : s.session_type === 'workshop' ? 'Workshop' : 'In Person'}
                   </Badge>

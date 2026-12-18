@@ -63,7 +63,7 @@ export default function CenterActivities() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Center Activities</h1>
           <p className="text-muted-foreground text-sm">Manage Islamic center sessions &amp; classes</p>
@@ -113,7 +113,7 @@ export default function CenterActivities() {
       <Card>
         <CardContent className="pt-6">
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="mb-4 flex-wrap">
+            <TabsList className="mb-4">
               <TabsTrigger value="all">All</TabsTrigger>
               {ACTIVITY_TYPES.map(t => <TabsTrigger key={t} value={t}>{t}</TabsTrigger>)}
             </TabsList>
@@ -140,7 +140,7 @@ export default function CenterActivities() {
                     <TableBody>
                       {filtered.map(a => (
                         <TableRow key={a.id}>
-                          <TableCell>{format(new Date(a.date), 'dd MMM yyyy')}</TableCell>
+                          <TableCell className="whitespace-nowrap">{format(new Date(a.date), 'dd MMM yyyy')}</TableCell>
                           <TableCell>{a.activity_type}</TableCell>
                           <TableCell className="max-w-[200px] truncate">{a.topic}</TableCell>
                           <TableCell>{a.instructor}</TableCell>

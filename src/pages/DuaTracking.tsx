@@ -54,10 +54,10 @@ export default function DuaTracking() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Dua Memorization</h1>
-          <p className="text-muted-foreground">Track student dua memorization progress</p>
+          <p className="text-sm text-muted-foreground">Track student dua memorization progress</p>
         </div>
         <Button onClick={() => handleOpen()} className="gap-2"><Plus className="w-4 h-4" /> Add Record</Button>
       </div>
